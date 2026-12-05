@@ -3,6 +3,6 @@ Walk-Forward Cross-Validation Summary
 
 CV splits: 3
 Best params: {'n_estimators': 100, 'max_depth': 5}
-Test RMSE: 0.019299
-Test MAE: 0.013276
-Test DirAcc: 53.0%
+Test RMSE: 0.019190
+Test MAE: 0.013214
+Test DirAcc: 53.4%
