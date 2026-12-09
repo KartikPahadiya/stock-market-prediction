@@ -23,16 +23,16 @@ Methodology:
 ------------------------------------------------------------------------------
 Ticker   Rec       Score  SharpeW   Sharpe      Rel     Sent      Mom
 ------------------------------------------------------------------------------
-NVDA     BUY       0.978    30.0%     1.17    53.1%    0.000    1.070
-XOM      HOLD      0.287    14.0%     0.60    56.4%    0.000    1.029
-MSFT     HOLD      0.267     0.5%     0.87    51.0%    0.000    1.100
-JPM      HOLD      0.124     0.0%     0.69    56.3%    0.000    1.023
-AAPL     HOLD      0.007    27.6%     0.89    51.1%    0.000    0.961
-JNJ      HOLD     -0.129     0.0%     0.53    55.9%    0.000    1.006
-GOOGL    HOLD     -0.197     0.0%     0.82    52.2%    0.000    0.999
-AMZN     SELL     -0.340     0.0%     0.68    50.3%    0.000    1.024
-PG       SELL     -0.369    27.9%     0.39    50.1%    0.000    0.988
-META     SELL     -0.629     0.0%     0.54    50.2%    0.000    0.992
+NVDA     BUY       1.039    30.0%     1.17    53.7%    0.000    1.070
+MSFT     BUY       0.404     3.5%     0.88    52.3%    0.000    1.100
+JPM      HOLD      0.210     9.1%     0.69    56.1%    0.000    1.023
+XOM      HOLD      0.103    10.3%     0.48    56.4%    0.000    1.029
+AAPL     HOLD      0.070    17.0%     0.89    54.0%    0.000    0.961
+JNJ      HOLD     -0.179     0.0%     0.53    55.8%    0.000    1.006
+PG       HOLD     -0.221    30.0%     0.39    50.7%    0.000    0.988
+GOOGL    HOLD     -0.228     0.0%     0.82    51.9%    0.000    0.999
+AMZN     SELL     -0.413     0.0%     0.68    49.0%    0.000    1.024
+META     SELL     -0.784     0.0%     0.54    47.6%    0.000    0.992
 
 ======================================================================
 Portfolio Rebalancing Table
@@ -42,16 +42,16 @@ Target = Sharpe-Max optimized weights. Band = 5%.
 
 Ticker      Current     Target      Drift     Action
 ----------------------------------------------------
-AAPL         10.00%     27.59%     17.59%   INCREASE
+AAPL         10.00%     17.01%      7.01%   INCREASE
 AMZN         10.00%      0.00%     10.00%     REDUCE
 GOOGL        10.00%      0.00%     10.00%     REDUCE
 JNJ          10.00%      0.00%     10.00%     REDUCE
-JPM          10.00%      0.00%     10.00%     REDUCE
+JPM          10.00%      9.14%      0.86%       HOLD
 META         10.00%      0.00%     10.00%     REDUCE
-MSFT         10.00%      0.54%      9.46%     REDUCE
+MSFT         10.00%      3.52%      6.48%     REDUCE
 NVDA         10.00%     30.00%     20.00%   INCREASE
-PG           10.00%     27.90%     17.90%   INCREASE
-XOM          10.00%     13.97%      3.97%       HOLD
+PG           10.00%     30.00%     20.00%   INCREASE
+XOM          10.00%     10.33%      0.33%       HOLD
 
 ======================================================================
 Detailed Rationales
@@ -60,7 +60,7 @@ Detailed Rationales
 --- NVDA (BUY) ---
 Sharpe-Max portfolio allocates 30.0%, indicating strong optimizer conviction.
 Historical Sharpe: 1.17, Sortino: 1.72, Beta: 1.83.
-Pooled ML+DL historical reliability: 53.1%.
+Pooled ML+DL historical reliability: 53.7%.
 Recent news sentiment: 0.000 (neutral coverage).
 Price is 107.0% of 20-day SMA -- positive short-term momentum.
 
@@ -68,11 +68,37 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: 0.978 -> BUY.
+Composite z-score: 1.039 -> BUY.
+
+--- MSFT (BUY) ---
+Sharpe-Max portfolio allocates 3.5%.
+Historical Sharpe: 0.88, Sortino: 1.22, Beta: 1.17.
+Pooled ML+DL historical reliability: 52.3%.
+Recent news sentiment: 0.000 (neutral coverage).
+Price is 110.0% of 20-day SMA -- positive short-term momentum.
+
+NOTE: The model signal used here measures historical reliability,
+not the current predicted direction. A genuine live-forecast signal
+would require per-ticker signed predictions exported from the model pipeline.
+
+Composite z-score: 0.404 -> BUY.
+
+--- JPM (HOLD) ---
+Sharpe-Max portfolio allocates 9.1%.
+Historical Sharpe: 0.69, Sortino: 0.92, Beta: 1.05.
+Pooled ML+DL historical reliability: 56.1% (above-random trust level).
+Recent news sentiment: 0.000 (neutral coverage).
+Price is near 20-day SMA (102.3%) -- neutral momentum.
+
+NOTE: The model signal used here measures historical reliability,
+not the current predicted direction. A genuine live-forecast signal
+would require per-ticker signed predictions exported from the model pipeline.
+
+Composite z-score: 0.210 -> HOLD.
 
 --- XOM (HOLD) ---
-Sharpe-Max portfolio allocates 14.0%.
-Historical Sharpe: 0.60, Sortino: 0.84, Beta: 0.74.
+Sharpe-Max portfolio allocates 10.3%.
+Historical Sharpe: 0.48, Sortino: 0.67, Beta: 0.75.
 Pooled ML+DL historical reliability: 56.4% (above-random trust level).
 Recent news sentiment: 0.000 (neutral coverage).
 Price is near 20-day SMA (102.9%) -- neutral momentum.
@@ -81,38 +107,12 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: 0.287 -> HOLD.
-
---- MSFT (HOLD) ---
-Sharpe-Max portfolio allocates only 0.5%, suggesting optimizer avoidance.
-Historical Sharpe: 0.87, Sortino: 1.22, Beta: 1.17.
-Pooled ML+DL historical reliability: 51.0% (weak predictive edge).
-Recent news sentiment: 0.000 (neutral coverage).
-Price is 110.0% of 20-day SMA -- positive short-term momentum.
-
-NOTE: The model signal used here measures historical reliability,
-not the current predicted direction. A genuine live-forecast signal
-would require per-ticker signed predictions exported from the model pipeline.
-
-Composite z-score: 0.267 -> HOLD.
-
---- JPM (HOLD) ---
-Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
-Historical Sharpe: 0.69, Sortino: 0.93, Beta: 1.05.
-Pooled ML+DL historical reliability: 56.3% (above-random trust level).
-Recent news sentiment: 0.000 (neutral coverage).
-Price is near 20-day SMA (102.3%) -- neutral momentum.
-
-NOTE: The model signal used here measures historical reliability,
-not the current predicted direction. A genuine live-forecast signal
-would require per-ticker signed predictions exported from the model pipeline.
-
-Composite z-score: 0.124 -> HOLD.
+Composite z-score: 0.103 -> HOLD.
 
 --- AAPL (HOLD) ---
-Sharpe-Max portfolio allocates 27.6%, indicating strong optimizer conviction.
+Sharpe-Max portfolio allocates 17.0%.
 Historical Sharpe: 0.89, Sortino: 1.22, Beta: 1.20.
-Pooled ML+DL historical reliability: 51.1%.
+Pooled ML+DL historical reliability: 54.0%.
 Recent news sentiment: 0.000 (neutral coverage).
 Price is near 20-day SMA (96.1%) -- neutral momentum.
 
@@ -120,12 +120,12 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: 0.007 -> HOLD.
+Composite z-score: 0.070 -> HOLD.
 
 --- JNJ (HOLD) ---
 Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
 Historical Sharpe: 0.53, Sortino: 0.70, Beta: 0.44.
-Pooled ML+DL historical reliability: 55.9% (above-random trust level).
+Pooled ML+DL historical reliability: 55.8% (above-random trust level).
 Recent news sentiment: 0.000 (neutral coverage).
 Price is near 20-day SMA (100.6%) -- neutral momentum.
 
@@ -133,38 +133,12 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: -0.129 -> HOLD.
+Composite z-score: -0.179 -> HOLD.
 
---- GOOGL (HOLD) ---
-Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
-Historical Sharpe: 0.82, Sortino: 1.15, Beta: 1.16.
-Pooled ML+DL historical reliability: 52.2%.
-Recent news sentiment: 0.000 (neutral coverage).
-Price is near 20-day SMA (99.9%) -- neutral momentum.
-
-NOTE: The model signal used here measures historical reliability,
-not the current predicted direction. A genuine live-forecast signal
-would require per-ticker signed predictions exported from the model pipeline.
-
-Composite z-score: -0.197 -> HOLD.
-
---- AMZN (SELL) ---
-Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
-Historical Sharpe: 0.68, Sortino: 0.99, Beta: 1.18.
-Pooled ML+DL historical reliability: 50.3% (weak predictive edge).
-Recent news sentiment: 0.000 (neutral coverage).
-Price is near 20-day SMA (102.4%) -- neutral momentum.
-
-NOTE: The model signal used here measures historical reliability,
-not the current predicted direction. A genuine live-forecast signal
-would require per-ticker signed predictions exported from the model pipeline.
-
-Composite z-score: -0.340 -> SELL.
-
---- PG (SELL) ---
-Sharpe-Max portfolio allocates 27.9%, indicating strong optimizer conviction.
+--- PG (HOLD) ---
+Sharpe-Max portfolio allocates 30.0%, indicating strong optimizer conviction.
 Historical Sharpe: 0.39, Sortino: 0.52, Beta: 0.47.
-Pooled ML+DL historical reliability: 50.1% (weak predictive edge).
+Pooled ML+DL historical reliability: 50.7% (weak predictive edge).
 Recent news sentiment: 0.000 (neutral coverage).
 Price is near 20-day SMA (98.8%) -- neutral momentum.
 
@@ -172,12 +146,38 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: -0.369 -> SELL.
+Composite z-score: -0.221 -> HOLD.
+
+--- GOOGL (HOLD) ---
+Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
+Historical Sharpe: 0.82, Sortino: 1.15, Beta: 1.16.
+Pooled ML+DL historical reliability: 51.9%.
+Recent news sentiment: 0.000 (neutral coverage).
+Price is near 20-day SMA (99.9%) -- neutral momentum.
+
+NOTE: The model signal used here measures historical reliability,
+not the current predicted direction. A genuine live-forecast signal
+would require per-ticker signed predictions exported from the model pipeline.
+
+Composite z-score: -0.228 -> HOLD.
+
+--- AMZN (SELL) ---
+Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
+Historical Sharpe: 0.68, Sortino: 0.99, Beta: 1.18.
+Pooled ML+DL historical reliability: 49.0% (weak predictive edge).
+Recent news sentiment: 0.000 (neutral coverage).
+Price is near 20-day SMA (102.4%) -- neutral momentum.
+
+NOTE: The model signal used here measures historical reliability,
+not the current predicted direction. A genuine live-forecast signal
+would require per-ticker signed predictions exported from the model pipeline.
+
+Composite z-score: -0.413 -> SELL.
 
 --- META (SELL) ---
 Sharpe-Max portfolio allocates only 0.0%, suggesting optimizer avoidance.
 Historical Sharpe: 0.54, Sortino: 0.69, Beta: 1.32.
-Pooled ML+DL historical reliability: 50.2% (weak predictive edge).
+Pooled ML+DL historical reliability: 47.6% (weak predictive edge).
 Recent news sentiment: 0.000 (neutral coverage).
 Price is near 20-day SMA (99.2%) -- neutral momentum.
 
@@ -185,13 +185,13 @@ NOTE: The model signal used here measures historical reliability,
 not the current predicted direction. A genuine live-forecast signal
 would require per-ticker signed predictions exported from the model pipeline.
 
-Composite z-score: -0.629 -> SELL.
+Composite z-score: -0.784 -> SELL.
 
 ======================================================================
 Summary Counts
 ======================================================================
-  BUY : 1
+  BUY : 2
   HOLD: 6
-  SELL: 3
+  SELL: 2
 
 Plot saved to: /home/runner/work/stock-market-prediction/stock-market-prediction/reports/recommendations_scores.png
