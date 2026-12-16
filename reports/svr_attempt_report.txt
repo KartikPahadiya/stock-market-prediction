@@ -2,10 +2,10 @@ SVR Attempt Summary
 ===================
 
 Model: SVR with RBF kernel, trained in the pooled classical-ML pipeline.
-RMSE: 0.027824
-MAE: 0.021798
-MAPE: 1320.1606
-R2: -1.043996
-Directional accuracy: 49.10%
+RMSE: 0.027307
+MAE: 0.021202
+MAPE: 885.4359
+R2: -0.959545
+Directional accuracy: 49.83%
 
 Interpretation: SVR is retained for the required four-model classical benchmark, but it is not the winning model on this noisy daily-return task. The final recommendation layer therefore uses the best available cached model outputs rather than privileging SVR.
