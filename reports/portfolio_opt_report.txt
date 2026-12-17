@@ -4,82 +4,82 @@ Portfolio Optimization - PRD Section 11
 
 Dataset:
   Tickers: AAPL, AMZN, GOOGL, JNJ, JPM, META, MSFT, NVDA, PG, XOM
-  Total date-aligned trading days: 2317
-  Train window:    2017-03-15 to 2025-03-26  (n=1969)
-  Backtest window: 2025-03-27 to 2026-08-14  (n=348, held out -- never used to estimate mu/Sigma)
+  Total date-aligned trading days: 2259
+  Train window:    2017-03-24 to 2025-04-08  (n=1920)
+  Backtest window: 2025-04-09 to 2026-08-14  (n=339, held out -- never used to estimate mu/Sigma)
 
 Annualized Expected Returns (historical mean, TRAIN window only):
-  AAPL  : 0.2856  (28.56%)
-  AMZN  : 0.2551  (25.51%)
-  GOOGL : 0.2231  (22.31%)
-  JNJ   : 0.0726  (7.26%)
-  JPM   : 0.1856  (18.56%)
-  META  : 0.2570  (25.70%)
-  MSFT  : 0.2761  (27.61%)
-  NVDA  : 0.5937  (59.37%)
-  PG    : 0.1162  (11.62%)
-  XOM   : 0.1423  (14.23%)
+  AAPL  : 0.2464  (24.64%)
+  AMZN  : 0.2174  (21.74%)
+  GOOGL : 0.2019  (20.19%)
+  JNJ   : 0.0759  (7.59%)
+  JPM   : 0.1819  (18.19%)
+  META  : 0.2478  (24.78%)
+  MSFT  : 0.2523  (25.23%)
+  NVDA  : 0.5742  (57.42%)
+  PG    : 0.1341  (13.41%)
+  XOM   : 0.1067  (10.67%)
 
-Covariance: Ledoit-Wolf shrinkage, shrinkage intensity = 0.0097
+Covariance: Ledoit-Wolf shrinkage, shrinkage intensity = 0.0099
   (0 = no shrinkage/raw sample Sigma, 1 = fully shrunk to diagonal target)
 Per-asset weight cap: 30%
 
 [1] Equal-Weight Portfolio
 --------------------------------------------------
-  Expected Return:  0.2407  (24.07%)
-  Volatility:       0.2157  (21.57%)
-  Sharpe Ratio:     1.0232
+  Expected Return:  0.2239  (22.39%)
+  Volatility:       0.2174  (21.74%)
+  Sharpe Ratio:     0.9376
 
 [2] Minimum-Variance Portfolio
 --------------------------------------------------
   Weights:
-    AAPL  : 0.0107  (1.07%)
-    AMZN  : 0.1134  (11.34%)
-    GOOGL : 0.0608  (6.08%)
+    AAPL  : 0.0000  (0.00%)
+    AMZN  : 0.1164  (11.64%)
+    GOOGL : 0.0651  (6.51%)
     JNJ   : 0.3000  (30.00%)
-    JPM   : 0.0537  (5.37%)
-    META  : 0.0032  (0.32%)
-    MSFT  : 0.0000  (0.00%)
+    JPM   : 0.0503  (5.03%)
+    META  : 0.0019  (0.19%)
+    MSFT  : 0.0108  (1.08%)
     NVDA  : 0.0000  (0.00%)
     PG    : 0.3000  (30.00%)
-    XOM   : 0.1583  (15.83%)
-  Expected Return:  0.1355  (13.55%)
-  Volatility:       0.1602  (16.02%)
-  Sharpe Ratio:     0.7208
+    XOM   : 0.1555  (15.55%)
+  Expected Return:  0.1304  (13.04%)
+  Volatility:       0.1615  (16.15%)
+  Sharpe Ratio:     0.6834
 
 [3] Sharpe-Maximizing Portfolio  <-- chosen portfolio
 --------------------------------------------------
   Weights:
-    AAPL  : 0.2107  (21.07%)
+    AAPL  : 0.0911  (9.11%)
     AMZN  : 0.0000  (0.00%)
     GOOGL : 0.0000  (0.00%)
-    JNJ   : 0.0000  (0.00%)
-    JPM   : 0.0568  (5.68%)
+    JNJ   : 0.0173  (1.73%)
+    JPM   : 0.1401  (14.01%)
     META  : 0.0000  (0.00%)
-    MSFT  : 0.1175  (11.75%)
+    MSFT  : 0.1514  (15.14%)
     NVDA  : 0.3000  (30.00%)
-    PG    : 0.2441  (24.41%)
-    XOM   : 0.0709  (7.09%)
-  Expected Return (in-sample):  0.3197  (31.97%)
-  Volatility (in-sample):       0.2541  (25.41%)
-  Sharpe Ratio (in-sample):     1.1796
+    PG    : 0.3000  (30.00%)
+    XOM   : 0.0000  (0.00%)
+  Expected Return (in-sample):  0.3000  (30.00%)
+  Volatility (in-sample):       0.2487  (24.87%)
+  Sharpe Ratio (in-sample):     1.1256
 
 [4] Risk-Parity Portfolio
 --------------------------------------------------
   Weights:
-    AAPL  : 0.0812  (8.12%)
-    AMZN  : 0.0801  (8.01%)
-    GOOGL : 0.0807  (8.07%)
-    JNJ   : 0.1706  (17.06%)
-    JPM   : 0.0983  (9.83%)
+    AAPL  : 0.0801  (8.01%)
+    AMZN  : 0.0806  (8.06%)
+    GOOGL : 0.0812  (8.12%)
+    JNJ   : 0.1728  (17.28%)
+    JPM   : 0.0976  (9.76%)
     META  : 0.0690  (6.90%)
-    MSFT  : 0.0809  (8.09%)
+    MSFT  : 0.0817  (8.17%)
     NVDA  : 0.0546  (5.46%)
-    PG    : 0.1678  (16.78%)
-    XOM   : 0.1168  (11.68%)
-  Expected Return:  0.2009  (20.09%)
-  Volatility:       0.1876  (18.76%)
-  Sharpe Ratio:     0.9639
+    PG    : 0.1666  (16.66%)
+    XOM   : 0.1157  (11.57%)
+  Expected Return:  0.1883  (18.83%)
+  Volatility:       0.1891  (18.91%)
+  Sharpe Ratio:     0.8900
 
 [5] Efficient Frontier + Monte Carlo Cross-Check
 --------------------------------------------------
@@ -93,18 +93,18 @@ no re-estimation) and applied to realized backtest-window returns.
 
 Strategy                 TotalRet    AnnVol   Sharpe   Sortino    Beta     MaxDD
 ------------------------------------------------------------------------------
-Sharpe-Max (chosen)        48.33%    19.48%   1.3626    1.8996  1.0004   -12.93%
-Equal-Weight               50.11%    17.33%   1.5821    2.1277  0.9190   -12.45%
-SP500 Buy-and-Hold         36.30%    17.02%   1.1999    1.5069  1.0000   -12.48%
+Sharpe-Max (chosen)        63.28%    17.78%   1.9374    3.3625  0.9768   -12.54%
+Equal-Weight               71.99%    16.10%   2.3791    4.0013  0.9140    -8.69%
+SP500 Buy-and-Hold         56.25%    15.59%   2.0004    3.1148  1.0000    -9.10%
 
 Section 11.4 risk report -- chosen (Sharpe-Max) portfolio, OUT OF SAMPLE:
-  Sharpe Ratio:          1.3626
-  Sortino Ratio:         1.8996
-  Annualized Volatility: 0.1948  (19.48%)
-  Beta (vs SP500):       1.0004
-  Maximum Drawdown:      -12.93%
+  Sharpe Ratio:          1.9374
+  Sortino Ratio:         3.3625
+  Annualized Volatility: 0.1778  (17.78%)
+  Beta (vs SP500):       0.9768
+  Maximum Drawdown:      -12.54%
 
-  Honest assessment: chosen portfolio DID NOT beat equal-weight on total return, DID NOT beat equal-weight on Sharpe, BEAT SP500 on total return, and BEAT SP500 on Sharpe.
+  Honest assessment: chosen portfolio DID NOT beat equal-weight on total return, DID NOT beat equal-weight on Sharpe, BEAT SP500 on total return, and DID NOT beat SP500 on Sharpe.
 
   Backtest plot saved to: /home/runner/work/stock-market-prediction/stock-market-prediction/reports/portfolio_backtest.png
 
@@ -113,7 +113,7 @@ Summary Comparison (in-sample / train window)
 ======================================================================
 Strategy               Return   Volatility     Sharpe
 ----------------------------------------------------
-Equal-Weight           0.2407       0.2157     1.0232
-Min-Variance           0.1355       0.1602     0.7208
-Sharpe-Max             0.3197       0.2541     1.1796
-Risk-Parity            0.2009       0.1876     0.9639
+Equal-Weight           0.2239       0.2174     0.9376
+Min-Variance           0.1304       0.1615     0.6834
+Sharpe-Max             0.3000       0.2487     1.1256
+Risk-Parity            0.1883       0.1891     0.8900
